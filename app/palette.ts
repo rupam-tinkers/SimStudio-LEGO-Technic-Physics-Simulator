@@ -90,6 +90,20 @@ const inventoryExtras: Entry[] = [
   ["18938u", "Technic Turntable 60 Tooth (Complete)", 11],
 ];
 
+// SPIKE Prime parts missing from the inventory above. Motor bodies and their drive hub are
+// separate parts so the hub can turn: spike-prime.ts splits the cabled LDraw shortcuts.
+groups.spike.push(
+  ["u9364c01", "Powered Up Medium Angular Motor Body", 86],
+  ["u9367c01", "Powered Up Large Angular Motor Body", 86],
+  ["u9363p01", "Powered Up Angular Drive Hub", 86],
+  ["45601", "Powered Up 6 Port Hub", 86],
+  ["37308", "Powered Up Colour Sensor", 86],
+  ["52629", "Technic Ball 19mm for Ball Castor", 86],
+);
+groups.beams.push(["39370", "Technic Beam 5 x 3 H-shaped with Ball Socket", 86]);
+groups.wheels.push(["39367p01", "Wheel 14 x 48 with 4 Spokes and Integral Tyre", 11]);
+groups.pins.push(["61332", "Technic Pin with Friction Type 2", 11]);
+
 const inventoryFamily = (part:string,name:string):PaletteFamily => {
   if (/Powered Up|SPIKE|Colour Sensor|Force Sensor|Angular Motor/i.test(name)) return "spike";
   if (/Pneumatic|Hose|Rubber|Flexible/i.test(name) || part === "45590") return "specials";
@@ -108,10 +122,10 @@ for(const family of ["axles","pins","connectors","gears","wheels","specials","sp
   groups[family].sort((a,b)=>a[1].localeCompare(b[1],undefined,{numeric:true}));
 
 const ldrawColor:Record<number,number>={2:19,5:4,7:1,11:0,85:72,86:71,88:70};
-const defaultColorOverride:Record<string,number>={"4265c":14,"15458":72,"32002":19,"4274":1,"48496":0,"39793":0,"32138":0,"32139":0,"6628":0,"50951":0,"6539":4,"18947":72,"35188":25,"35186":14,"3584":25,"4158":73,"4159":73,"7445":4,"7446":14,"85543":15,"85544":4,"85545":1,"85546":14};
+const defaultColorOverride:Record<string,number>={"4265c":14,"15458":72,"32002":19,"4274":1,"48496":0,"39793":0,"32138":0,"32139":0,"6628":0,"50951":0,"6539":4,"18947":72,"35188":25,"35186":14,"3584":25,"4158":73,"4159":73,"7445":4,"7446":14,"85543":15,"85544":4,"85545":1,"85546":14,"u9364c01":15,"u9367c01":15,"u9363p01":322,"45601":15,"37308":15,"52629":15,"39370":322};
 const invalidGeometry=new Set<string>();
 const modelAlias:Record<string,string>={"4265c":"32123b","4185":"4185b","6538":"6538a","6538c":"59443","6542":"6542a","3648":"3648b","44":"32126","18938u":"18938","6628a":"6628"};
-export const paletteRequestAliases:Record<string,string>={"32123a":"4265c","32556b":"32556","62520c01":"61903"};
+export const paletteRequestAliases:Record<string,string>={"32123a":"4265c","32556b":"32556","62520c01":"61903","u9363":"u9363p01"};
 const thumbAlias:Record<string,string>={"32556":"32556b","19467c01":"19467","21828c01":"21828","3167":"3167s01","2477":"24779s01"};
 // Turntable bottoms stay in the gear palette, but their teeth are captive:
 // only the matching top is allowed to participate in a drivetrain.
@@ -128,7 +142,8 @@ const thumbId:Record<string,number>={
   "55981":10219,"55982":10222,"56145":10228,"56903":10266,"56908":10271,"61408":46051,"64781":11700,
   "65249":11769,"6553":11811,"6587":11862,"6592":11866,"6629":11878,"6630":11879,"67491":26092,"71709":26189,"71710":12166,"73507":12326,
   "77765":12586,"78442":26329,"80286":26373,"86652":13015,"87407":13111,"87761":13203,"89678":13327,"92911":13827,"98585":15050,
-  "99009":15068,"99010":15069,"99021":15074,"99948":15156,"61903":11177,"62519":11290,"62520":11291,"62821":11387,"6628":11877,"32126":5582
+  "99009":15068,"99010":15069,"99021":15074,"99948":15156,"61903":11177,"62519":11290,"62520":11291,"62821":11387,"6628":11877,"32126":5582,
+  "u9364c01":16027,"u9367c01":16031,"u9363p01":27013,"45601":9046,"37308":6793,"52629":9994,"39370":7363,"39367p01":7359,"61332":10942
 };
 
 const thumbExtras:Record<string,number>={"3584":39899,"4158":32581,"4159":32584,"7446":53322};

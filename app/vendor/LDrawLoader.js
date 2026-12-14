@@ -579,6 +579,9 @@ class LDrawParsedCache {
 
 	async fetchData( fileName ) {
 
+		// Sim Studio patch: library files are looked up by ldraw-library.ts when it is installed.
+		if ( this.loader.readLibraryFile ) return this.loader.readLibraryFile( fileName );
+
 		let triedLowerCase = false;
 		let locationState = FILE_LOCATION_TRY_PARTS;
 		while ( locationState !== FILE_LOCATION_NOT_FOUND ) {

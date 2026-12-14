@@ -2106,7 +2106,38 @@ export const preloadedCollisionMaps: Record<string, StoredCollisionPrimitive[]> 
         0.7071067811865475
       ]
     }
-  ]
+  ],
+  // --- LEGO Education SPIKE Prime ---
+  "u9364c01": [
+    { "shape": "box", "center": [0, 0, -3.025], "size": [2.9, 2.9, 8.9], "rotation": [0, 0, 0, 1] }
+  ],
+  "u9367c01": [
+    { "shape": "box", "center": [0, 0, -3], "size": [4.9, 2.9, 8.9], "rotation": [0, 0, 0, 1] }
+  ],
+  "u9363p01": [
+    { "shape": "cylinder", "center": [0, -0.5, 0], "radius": 1.4, "halfHeight": 0.45, "rotation": [0, 0, 0, 1] }
+  ],
+  "45601": [
+    { "shape": "box", "center": [0, 2, 0], "size": [6.9, 3.9, 10.9], "rotation": [0, 0, 0, 1] }
+  ],
+  "37308": [
+    { "shape": "box", "center": [0, 0, 0.975], "size": [2.9, 2.9, 2.9], "rotation": [0, 0, 0, 1] }
+  ],
+  "39367p01": [
+    { "shape": "cylinder", "center": [0, 0, 0], "radius": 3.5, "halfHeight": 0.85, "rotation": [0.7071067811865475, 0, 0, 0.7071067811865475] }
+  ],
+  "39370": [
+    { "shape": "box", "center": [0, 0, -2], "size": [0.9, 2.9, 0.9], "rotation": [0, 0, 0, 1] },
+    { "shape": "box", "center": [0, 0, 2], "size": [0.9, 2.9, 0.9], "rotation": [0, 0, 0, 1] },
+    { "shape": "box", "center": [0, 0, 0], "size": [0.9, 0.9, 3.1], "rotation": [0, 0, 0, 1] },
+    { "shape": "cylinder", "center": [0, -1.65, 0], "radius": 1.35, "halfHeight": 1.2, "rotation": [0, 0, 0, 1] }
+  ],
+  "52629": [
+    { "shape": "sphere", "center": [0, 0, 0], "radius": 1.2, "rotation": [0, 0, 0, 1] }
+  ],
+  "61332": [
+    { "shape": "cylinder", "center": [0, 0, 0], "radius": 0.32, "halfHeight": 0.94, "rotation": [0, 0, -0.7071067811865475, 0.7071067811865475] }
+  ],
 };
 
 // Optional second layer used exclusively for gear-to-gear contacts.

@@ -13,6 +13,8 @@ import { LDrawLoader } from "./vendor/LDrawLoader.js";
 import { LDrawConditionalLineMaterial } from "three/addons/materials/LDrawConditionalLineMaterial.js";
 import { ldrawToScenePlacement, makeLDR, parseLDR, type LDrawPlacement } from "./ldraw";
 import { flattenLDrawRenderables } from "./ldraw-geometry";
+import { createLDrawLibrary, LDRAW, LEGACY_LDRAW } from "./ldraw-library";
+import { expandCabledShortcuts, spikeMotorFor, spikeMotorSpeed } from "./spike-prime";
 import { extractStudioLDraw } from "./studio-io";
 import {
   approximateCollisionPrimitives,
@@ -200,12 +202,6 @@ const DEFAULT_FOG_SETTINGS: FogSettings = {
 };
 
 // --- Catalog sources and packaged metadata ---------------------------------
-// The older pybricks mirror does not contain newer official parts such as
-// 71708. Keep it as a fallback, but use the actively updated mirror first.
-
-const LDRAW = "https://cdn.jsdelivr.net/gh/remig/ldraw_parts@master/";
-
-const LEGACY_LDRAW = "https://cdn.jsdelivr.net/gh/pybricks/ldraw@master/";
 
 const MODEL_LOAD_TIMEOUT = 20_000;
 
@@ -991,6 +987,9 @@ const allowedModesForConnection = (connection: Connection): JointMode[] =>
           ? ["rotation"]
           : allowedModes(connection.profile);
 
+const isSpikeMotorConnection = (connection: Connection) =>
+  spikeMotorFor(connection.a, connection.b) !== undefined;
+
 const defaultMode = (profile: ConnectionProfile): JointMode =>
   profile === "pin-round"
     ? "fixed"
@@ -1028,7 +1027,8 @@ const rebalanceSmartDefaults = (state: AppState, shaftPiece: Piece) => {
   });
   connections.forEach((connection) => {
     if (connection.userConfigured) return;
-    if (isGearboxCarrierPair(connection.a, connection.b)) connection.mode = "linear";
+    if (isSpikeMotorConnection(connection)) connection.mode = "motor";
+    else if (isGearboxCarrierPair(connection.a, connection.b)) connection.mode = "linear";
     else if (isGearboxRigidExtensionPair(connection.a, connection.b))
       connection.mode = "linear";
     else if (isGearboxRotatingExtensionPair(connection.a, connection.b))
@@ -1051,6 +1051,7 @@ const rebalanceSmartDefaults = (state: AppState, shaftPiece: Piece) => {
   connections.forEach((connection) => {
     if (
       connection.userConfigured ||
+      isSpikeMotorConnection(connection) ||
       isGearboxCarrierPair(connection.a, connection.b) ||
       isGearboxRigidExtensionPair(connection.a, connection.b) ||
       isGearboxRotatingExtensionPair(connection.a, connection.b) ||
@@ -1865,20 +1866,23 @@ export default function Home() {
             },
           );
         }),
-      makeLoader = (base: string) => {
-        const instance = new LDrawLoader();
+      ldrawLibrary = createLDrawLibrary(new URL("ldraw/", document.baseURI).href),
+      makeLoader = () => {
+        const instance = new LDrawLoader() as LDrawLoader & {
+          readLibraryFile?: (reference: string) => Promise<string>;
+        };
         instance.setConditionalLineMaterial(LDrawConditionalLineMaterial);
-        instance.setPartsLibraryPath(base);
+        instance.readLibraryFile = ldrawLibrary.read;
         const materials = withTimeout(
-          instance.preloadMaterials(base + "LDConfig.ldr"),
+          instance.preloadMaterials(new URL("ldraw/LDConfig.ldr", document.baseURI).href),
           10_000,
           "La paleta de materiales LDraw",
         ).catch(() => undefined);
         return { instance, materials };
       },
-      makeLoaderPool = (base: string, size: number) => {
+      makeLoaderPool = (size: number) => {
         const lanes = Array.from({ length: size }, () => ({
-          loader: makeLoader(base),
+          loader: makeLoader(),
           tail: Promise.resolve() as Promise<unknown>,
         }));
         let cursor = 0;
@@ -1902,10 +1906,8 @@ export default function Home() {
           },
         };
       },
-      primaryPool = makeLoaderPool(LDRAW, 3),
-      legacyPool = makeLoaderPool(LEGACY_LDRAW, 2),
-      primary = primaryPool.primary,
-      legacy = legacyPool.primary;
+      loaderPool = makeLoaderPool(3),
+      primary = loaderPool.primary;
     const preloaded = new Set<string>(),
       preloading = new Map<string, Promise<void>>(),
       modelCache = new Map<string, THREE.Object3D>(),
@@ -1975,41 +1977,31 @@ export default function Home() {
           const source = `data:text/plain;charset=utf-8,${encodeURIComponent(
             modelText({ ...p, color: sourceColor }),
           )}`;
-          try {
-            exact = flattenLDrawRenderables(
-              await primaryPool.load(source, `La pieza ${p.part}`),
-            );
-            const loadedSource = {
-              downloadUrl: `${LDRAW}parts/${resolvedFile}`,
-              downloadSource: "primary" as const,
+          exact = flattenLDrawRenderables(
+            await loaderPool.load(source, `La pieza ${p.part}`),
+          );
+          // LDrawLoader returns an empty group when the part file does not exist.
+          if (!exact.children.length)
+            throw new Error(`No se encontró ${resolvedFile} en la biblioteca LDraw`);
+          const downloadUrl =
+              ldrawLibrary.sourceOf(resolvedFile) ?? `${LDRAW}parts/${resolvedFile}`,
+            loadedSource = {
+              downloadUrl,
+              downloadSource: downloadUrl.startsWith(LDRAW)
+                ? ("primary" as const)
+                : downloadUrl.startsWith(LEGACY_LDRAW)
+                  ? ("legacy" as const)
+                  : ("local" as const),
             };
-            Object.assign(p, loadedSource);
-            modelSourceCache.set(sourceKey, loadedSource);
-          } catch (primaryError) {
-            try {
-              exact = flattenLDrawRenderables(
-                await legacyPool.load(source, `La pieza ${p.part}`),
-              );
-              const loadedSource = {
-                downloadUrl: `${LEGACY_LDRAW}parts/${resolvedFile}`,
-                downloadSource: "legacy" as const,
-              };
-              Object.assign(p, loadedSource);
-              modelSourceCache.set(sourceKey, loadedSource);
-            } catch {
-              throw primaryError;
-            }
-          }
+          Object.assign(p, loadedSource);
+          modelSourceCache.set(sourceKey, loadedSource);
         }
         sourceModelCache.set(sourceKey, exact.clone(true));
       }
       if (sourceColor !== p.color) {
         await primary.materials;
-        const primaryReplacement = primary.instance.getMaterial(String(p.color)),
-          replacement =
-            primaryReplacement ?? legacy.instance.getMaterial(String(p.color)),
-          materialLoader = primaryReplacement ? primary.instance : legacy.instance,
-          materialCaches = materialLoader as LDrawLoader & {
+        const replacement = primary.instance.getMaterial(String(p.color)),
+          materialCaches = primary.instance as LDrawLoader & {
             edgeMaterialCache: WeakMap<THREE.Material, THREE.Material>;
             conditionalEdgeMaterialCache: WeakMap<THREE.Material, THREE.Material>;
           },
@@ -3929,6 +3921,7 @@ export default function Home() {
       }
     };
     Object.assign(state, {
+      ldrawLibrary,
       scene,
       renderer,
       camera,
@@ -4247,6 +4240,7 @@ export default function Home() {
         rotationOnlyConnection =
           isRotationOnlyConnector(socket) || isRotationOnlyConnector(shaft),
         slidingConnection = isSlidingConnector(socket) || isSlidingConnector(shaft),
+        spikeMotor = spikeMotorFor(host, rod),
         gearboxConnection = isGearboxCarrierPair(host, rod),
         rigidExtensionConnection = isGearboxRigidExtensionPair(host, rod),
         rotatingExtensionConnection = isGearboxRotatingExtensionPair(host, rod),
@@ -4262,19 +4256,22 @@ export default function Home() {
         mode =
           saved && validModes.includes(saved.mode)
             ? saved.mode
-            : gearboxConnection
-              ? "linear"
-              : rigidExtensionConnection
+            : spikeMotor
+              ? "motor"
+              : gearboxConnection
                 ? "linear"
-                : rotatingExtensionConnection
-                  ? "rotation-linear"
-                  : rotationOnlyConnection
-                    ? "rotation"
-                    : slidingConnection
-                      ? "linear"
-                      : defaultMode(profile),
-        motorSpeed = saved?.motorSpeed ?? 3,
-        motorForce = saved?.motorForce ?? 80,
+                : rigidExtensionConnection
+                  ? "linear"
+                  : rotatingExtensionConnection
+                    ? "rotation-linear"
+                    : rotationOnlyConnection
+                      ? "rotation"
+                      : slidingConnection
+                        ? "linear"
+                        : defaultMode(profile),
+        motorSpeed =
+          saved?.motorSpeed ?? (spikeMotor ? spikeMotorSpeed(spikeMotor, world.axis) : 3),
+        motorForce = saved?.motorForce ?? spikeMotor?.force ?? 80,
         motorPulse = saved?.motorPulse ?? false,
         motorPulseAngle = saved?.motorPulseAngle ?? 90,
         motorPulseInterval = saved?.motorPulseInterval ?? 1,
@@ -10093,6 +10090,17 @@ export default function Home() {
         gearboxContactExclusionPairs(s.pieces).forEach(([ring, target]) =>
           excludedPairs.add(contactPairKey(ring, target)),
         );
+        // There is no rack-and-pinion drive. The teeth of a rack placed in mesh with a gear
+        // overlap by design, and treating that overlap as a collision throws the model around.
+        const racks = s.pieces.filter((piece) => /\bGear Rack\b/i.test(piece.name)),
+          pinions = racks.length ? s.pieces.filter((piece) => piece.gear) : [];
+        racks.forEach((rack) => {
+          const bounds = new THREE.Box3().setFromObject(rack.mesh);
+          pinions.forEach((pinion) => {
+            if (bounds.intersectsBox(new THREE.Box3().setFromObject(pinion.mesh)))
+              excludedPairs.add(contactPairKey(rack, pinion));
+          });
+        });
         s.contactExclusions.clear();
         excludedPairs.forEach((key) => s.contactExclusions.add(key));
 
@@ -10256,6 +10264,7 @@ export default function Home() {
         total: 0,
         paletteCount: 0,
         externalCount: 0,
+        cables: 0,
         placements: [],
       },
       token = ++importTokenRef.current,
@@ -10265,7 +10274,7 @@ export default function Home() {
       const source = file.name.toLowerCase().endsWith(".io")
           ? extractStudioLDraw(await file.arrayBuffer())
           : await file.text(),
-        rows = parseLDR(source);
+        { rows, cables } = expandCabledShortcuts(parseLDR(source));
       if (!stillActive()) return;
       if (!rows.length) throw new Error("El archivo no contiene piezas LDraw");
       const references = [...new Set(rows.map((row) => row.part.toLowerCase()))],
@@ -10300,6 +10309,7 @@ export default function Home() {
         total: references.length,
         paletteCount: paletteReferences.length,
         externalCount: externalReferences.length,
+        cables,
       });
       let paletteLoaded = 0;
       const paletteToLoad = paletteReferences.flatMap(
@@ -10482,7 +10492,8 @@ export default function Home() {
     importTokenRef.current++;
     setImportDraft(null);
     reset();
-    const pieces: Piece[] = [];
+    const pieces: Piece[] = [],
+      failedParts = new Set<string>();
     s.bulkLoading = true;
     try {
       for (let index = 0; index < draft.placements.length; index++) {
@@ -10493,6 +10504,7 @@ export default function Home() {
             placement.rotation,
           );
         if (piece) pieces.push(piece);
+        else failedParts.add(placement.catalog.part);
         if (index % 40 === 39)
           await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
       }
@@ -10556,14 +10568,33 @@ export default function Home() {
     s.rebuildRenderBatches();
     s.refreshDebug();
     s.scheduleRecoverySave();
+    const notes: string[] = [];
+    if (draft.cables)
+      notes.push(
+        language === "es"
+          ? `${draft.cables} cables flexibles omitidos`
+          : `${draft.cables} flexible cables left out`,
+      );
+    // Never let an incomplete model look like a clean import.
+    if (failedParts.size)
+      notes.push(
+        `${language === "es" ? "NO CARGADAS" : "NOT LOADED"}: ${[...failedParts].join(", ")}`,
+      );
+    if (s.ldrawLibrary.missing.size)
+      notes.push(
+        `${language === "es" ? "Archivos LDraw no encontrados" : "LDraw files not found"}: ${[...s.ldrawLibrary.missing].join(", ")}`,
+      );
     setMessage(
-      language === "es"
-        ? AUTO_CONNECTIONS_ENABLED
-          ? `${pieces.length} piezas importadas directamente · ${connections} conexiones detectadas`
-          : `${pieces.length} piezas importadas · conexiones automáticas desactivadas`
-        : AUTO_CONNECTIONS_ENABLED
-          ? `${pieces.length} parts imported directly · ${connections} connections detected`
-          : `${pieces.length} parts imported · automatic connections disabled`,
+      [
+        language === "es"
+          ? AUTO_CONNECTIONS_ENABLED
+            ? `${pieces.length} piezas importadas directamente · ${connections} conexiones detectadas`
+            : `${pieces.length} piezas importadas · conexiones automáticas desactivadas`
+          : AUTO_CONNECTIONS_ENABLED
+            ? `${pieces.length} parts imported directly · ${connections} connections detected`
+            : `${pieces.length} parts imported · automatic connections disabled`,
+        ...notes,
+      ].join(" · "),
     );
   };
 
@@ -11061,6 +11092,8 @@ export default function Home() {
     ? rubberBandLength(selectedRubberBand.guides)
     : 0;
   const gearMotors = appRef.current?.pieces.filter((piece) => piece.gearMotor) ?? [];
+  const spikeMotorConnections =
+    appRef.current?.connections.filter(isSpikeMotorConnection) ?? [];
   const selectedCollisionLayer = selected?.gear ? collisionLayer : "normal",
     selectedCollisionPrimitives = selected
       ? selectedCollisionLayer === "gear"
@@ -13343,7 +13376,51 @@ export default function Home() {
         </div>
         <div className="connection-editor gear-motor-editor">
           <label>{language === "es" ? "Motores de engranaje" : "Gear motors"}</label>
-          {gearMotors.length ? (
+          {spikeMotorConnections.map((connection) => {
+            const motor = spikeMotorFor(connection.a, connection.b)!,
+              on = connection.mode === "motor";
+            return (
+              <div className="connection-card" key={`spike-motor-${connection.id}`}>
+                <div>
+                  <b>{motor.name}</b>
+                  <span>
+                    {on
+                      ? `${((connection.motorSpeed * 60) / (2 * Math.PI)).toFixed(0)} rpm · ${
+                          language === "es" ? "gira al simular" : "runs on Simulate"
+                        }`
+                      : modeLabels[connection.mode]}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  disabled={running}
+                  aria-pressed={on}
+                  onClick={() =>
+                    setConnectionMode(connection.id, on ? "rotation" : "motor")
+                  }
+                >
+                  {on ? "On" : "Off"}
+                </button>
+                {on && (
+                  <div className="motor-control">
+                    <input
+                      aria-label={`${motor.name}: ${t.speed}`}
+                      type="range"
+                      min="-30"
+                      max="30"
+                      step="any"
+                      value={connection.motorSpeed}
+                      onChange={(event) =>
+                        setMotorSpeed(connection.id, +event.target.value)
+                      }
+                    />
+                    <b>{connection.motorSpeed.toFixed(1)} rad/s</b>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          {gearMotors.length || spikeMotorConnections.length ? (
             gearMotors.map((piece) => (
               <div className="connection-card" key={`gear-motor-${piece.id}`}>
                 <div>

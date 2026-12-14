@@ -9,6 +9,7 @@ import type { MapProvenanceSnapshot } from "../map-provenance";
 import type { CollisionPrimitive, MeshConnector } from "../connectors";
 import type { GearPair } from "../gears";
 import type { LDrawPlacement } from "../ldraw";
+import type { LDrawLibrary } from "../ldraw-library";
 import type {
   RustBodyProxy,
   RustJointProxy,
@@ -154,6 +155,8 @@ export type ImportDraft = {
   paletteCount: number;
   externalCount: number;
   placements: PreparedImportPlacement[];
+  /** Flexible cables of SPIKE motors and sensors, which are left out of the model. */
+  cables: number;
   preview?: string;
   error?: string;
 };
@@ -338,6 +341,7 @@ export type RotationSnapStep = 0 | 11.25 | 22.5 | 45;
 export type ViewportRendererPreference = "auto" | "webgpu" | "webgl";
 
 export type AppState = {
+  ldrawLibrary: LDrawLibrary;
   scene: THREE.Scene;
   renderer: THREE.WebGLRenderer;
   camera: THREE.PerspectiveCamera;

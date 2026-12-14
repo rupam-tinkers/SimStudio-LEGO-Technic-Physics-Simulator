@@ -16,7 +16,7 @@
     "start": "vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:physics && npm run test:import && npm run test:connectors && npm run test:maps && npm run test:geometry",
     "test:physics": "node --test tests/physics-core.test.mjs tests/drivetrain.test.mjs tests/gear-topology.test.mjs",
-    "test:import": "node --experimental-strip-types --test tests/ldraw-import.test.mjs",
+    "test:import": "node --experimental-strip-types --test tests/ldraw-import.test.mjs tests/ldraw-library.test.mjs tests/spike-prime.test.mjs",
     "test:connectors": "node --experimental-strip-types --test tests/connectors.test.mjs",
     "test:maps": "node --experimental-strip-types --test tests/map-updates.test.mjs tests/map-provenance.test.mjs tests/project-format.test.mjs",
     "test:geometry": "node --experimental-strip-types --test tests/ldraw-geometry.test.mjs",

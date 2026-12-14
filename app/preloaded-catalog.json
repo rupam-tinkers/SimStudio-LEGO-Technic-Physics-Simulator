@@ -15385,6 +15385,162 @@
         }
       }
     },
+    "37308": {
+      "name": "Powered Up Colour Sensor",
+      "family": "spike",
+      "modelPart": "37308",
+      "modelFile": "parts/37308.dat",
+      "connectors": [
+        {
+          "local": [
+            -1,
+            -1,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            -1,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            1,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            1,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            0.975
+          ],
+          "size": [
+            2.9,
+            2.9,
+            2.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.4500000000000002,
+          -0.5000000000000002
+        ],
+        "max": [
+          1.5,
+          1.4500000000000004,
+          2.45
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
     "39369": {
       "name": "Technic Beam 19 x 11 Baseplate",
       "family": "beams",
@@ -19075,6 +19231,285 @@
         }
       }
     },
+    "39370": {
+      "name": "Technic Beam 5 x 3 H-shaped with Ball Socket",
+      "family": "beams",
+      "modelPart": "39370",
+      "modelFile": "parts/39370.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1,
+            -2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            0,
+            -2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            1,
+            -2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1,
+            2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            0,
+            2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            1,
+            2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            0,
+            -1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -2.3,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1,
+          "rotationOnly": true,
+          "connectionTarget": {
+            "partId": "52629"
+          },
+          "singleConnection": true
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            -2
+          ],
+          "size": [
+            0.9,
+            2.9,
+            0.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            2
+          ],
+          "size": [
+            0.9,
+            2.9,
+            0.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.9,
+            0.9,
+            3.1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            -1.65,
+            0
+          ],
+          "radius": 1.35,
+          "halfHeight": 1.2,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1.3999929428100586,
+          -2.900000000000001,
+          -2.45
+        ],
+        "max": [
+          1.3999929428100586,
+          1.4500000000000004,
+          2.4500000000000006
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
     "39790": {
       "name": "Technic Beam 15 x 11 Open Center",
       "family": "beams",
@@ -22434,6 +22869,770 @@
         }
       }
     },
+    "45601": {
+      "name": "Powered Up 6 Port Hub",
+      "family": "spike",
+      "modelPart": "45601",
+      "modelFile": "parts/45601.dat",
+      "connectors": [
+        {
+          "local": [
+            -3,
+            0.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            1.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            2.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            1.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            2.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            1.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            2.5,
+            -4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            1.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            2.5,
+            4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            -2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            -2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            2
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            -3
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            0.5,
+            3
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            -3
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            0.5,
+            3
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            3.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -3,
+            3.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            3.5,
+            -5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            3,
+            3.5,
+            5
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            2.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            2.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            0.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            2.5,
+            -5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            0.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            2.5,
+            5
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            2,
+            0
+          ],
+          "size": [
+            6.9,
+            3.9,
+            10.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -3.5,
+          -6.661338147750939e-16,
+          -5.5
+        ],
+        "max": [
+          3.5,
+          4.000000000000001,
+          5.5
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
     "46372": {
       "name": "Technic Gear 28 Tooth Double Bevel",
       "family": "gears",
@@ -23401,6 +24600,83 @@
         },
         "gearColliders": {
           "origin": "unknown"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
+    "52629": {
+      "name": "Technic Ball 19mm for Ball Castor",
+      "family": "spike",
+      "modelPart": "52629",
+      "modelFile": "parts/52629.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "shaft",
+          "diameter": 0.6,
+          "length": 1,
+          "rotationOnly": true,
+          "connectionTarget": {
+            "partId": "39370"
+          },
+          "singleConnection": true
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "sphere",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 1.2,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1.2000000000000002,
+          -1.2000000000000004,
+          -1.2000000000000004
+        ],
+        "max": [
+          1.2000000000000002,
+          1.2000000000000004,
+          1.2000000000000004
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
         },
         "specialGear": {
           "origin": "unknown"
@@ -24855,6 +26131,95 @@
         },
         "gearColliders": {
           "origin": "unknown"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
+    "61332": {
+      "name": "Technic Pin with Friction Type 2",
+      "family": "pins",
+      "modelPart": "61332",
+      "modelFile": "parts/61332.dat",
+      "connectors": [
+        {
+          "local": [
+            -0.5,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "shaft",
+          "diameter": 0.45,
+          "length": 1
+        },
+        {
+          "local": [
+            0.5,
+            0,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "shaft",
+          "diameter": 0.45,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.32,
+          "halfHeight": 0.94,
+          "rotation": [
+            0,
+            0,
+            -0.7071067811865475,
+            0.7071067811865475
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1,
+          -0.3695600032806397,
+          -0.4000000000000001
+        ],
+        "max": [
+          1,
+          0.3695600032806397,
+          0.4000000000000001
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
         },
         "specialGear": {
           "origin": "unknown"
@@ -33277,6 +34642,1369 @@
           "origin": "unknown"
         }
       }
+    },
+    "39367p01": {
+      "name": "Wheel 14 x 48 with 4 Spokes and Integral Tyre",
+      "family": "wheels",
+      "modelPart": "39367p01",
+      "modelFile": "parts/39367p01.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "axle",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            1,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            2,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -2,
+            0
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 3.5,
+          "halfHeight": 0.85,
+          "rotation": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865475
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -3.5,
+          -3.5,
+          -0.8750000000000007
+        ],
+        "max": [
+          3.5,
+          3.5,
+          0.8750000000000004
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
+    "u9363p01": {
+      "name": "Powered Up Angular Drive Hub",
+      "family": "spike",
+      "modelPart": "u9363p01",
+      "modelFile": "parts/u9363p01.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "shaft",
+          "diameter": 0.6,
+          "length": 1,
+          "singleConnection": true
+        },
+        {
+          "local": [
+            1,
+            -0.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            -0.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -0.5,
+            1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -0.5,
+            -1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -0.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "axle",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "axle",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -2.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "axle",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -3.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "axle",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "cylinder",
+          "center": [
+            0,
+            -0.5,
+            0
+          ],
+          "radius": 1.4,
+          "halfHeight": 0.45,
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1.4500000000000002,
+          -4,
+          -1.4500000000000002
+        ],
+        "max": [
+          1.4500000000000002,
+          1.7757378587636622e-16,
+          1.4500002168335897
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
+    "u9367c01": {
+      "name": "Powered Up Large Angular Motor Body",
+      "family": "spike",
+      "modelPart": "u9367c01",
+      "modelFile": "parts/u9367c01.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            1.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1,
+          "connectionTarget": {
+            "partId": "u9363p01"
+          },
+          "singleConnection": true
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            -5
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            -5
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            -5
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            -5
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            -4
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            -4
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            -4
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            -4
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            -1,
+            -6
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            -1,
+            -6
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            1,
+            -6
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            1,
+            -6
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            0,
+            1
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -2,
+            0,
+            -7
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            2,
+            0,
+            -7
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            -3
+          ],
+          "size": [
+            4.9,
+            2.9,
+            8.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -2.5,
+          -1.5000000000000009,
+          -7.5
+        ],
+        "max": [
+          2.5,
+          1.7750000000000004,
+          1.5
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
+    },
+    "u9364c01": {
+      "name": "Powered Up Medium Angular Motor Body",
+      "family": "spike",
+      "modelPart": "u9364c01",
+      "modelFile": "parts/u9364c01.dat",
+      "connectors": [
+        {
+          "local": [
+            0,
+            1.5,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1,
+          "connectionTarget": {
+            "partId": "u9363p01"
+          },
+          "singleConnection": true
+        },
+        {
+          "local": [
+            -1,
+            -1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            -1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            1,
+            1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            -1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            -1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            1,
+            -1
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            -1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            -1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            1,
+            -7
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            -1,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1,
+            1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            0,
+            -1,
+            -7
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            -1,
+            0,
+            -7
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        },
+        {
+          "local": [
+            1,
+            0,
+            -7
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "kind": "round",
+          "role": "socket",
+          "diameter": 0.6,
+          "length": 1
+        }
+      ],
+      "colliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0,
+            -3.025
+          ],
+          "size": [
+            2.9,
+            2.9,
+            8.9
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "gear": false,
+      "gearColliders": [],
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.5000000000000009,
+          -7.5
+        ],
+        "max": [
+          1.5,
+          1.7750000000000004,
+          1.4500000000000004
+        ]
+      },
+      "mapProvenance": {
+        "connectors": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "colliders": {
+          "origin": "manual",
+          "source": "ldraw-primitives"
+        },
+        "gearColliders": {
+          "origin": "automatic",
+          "generatorVersion": "geometry-v3-solid"
+        },
+        "specialGear": {
+          "origin": "unknown"
+        }
+      }
     }
   },
   "assets": {
@@ -34289,6 +37017,51 @@
       "geometry": "catalog/geometry/18946-72.json",
       "render": "catalog/renders/18946.png",
       "color": 72
+    },
+    "39367p01-0": {
+      "geometry": "catalog/geometry/39367p01-0.json",
+      "render": "catalog/renders/39367p01.png",
+      "color": 0
+    },
+    "45601-15": {
+      "geometry": "catalog/geometry/45601-15.json",
+      "render": "catalog/renders/45601.png",
+      "color": 15
+    },
+    "u9363p01-322": {
+      "geometry": "catalog/geometry/u9363p01-322.json",
+      "render": "catalog/renders/u9363p01.png",
+      "color": 322
+    },
+    "37308-15": {
+      "geometry": "catalog/geometry/37308-15.json",
+      "render": "catalog/renders/37308.png",
+      "color": 15
+    },
+    "u9367c01-15": {
+      "geometry": "catalog/geometry/u9367c01-15.json",
+      "render": "catalog/renders/u9367c01.png",
+      "color": 15
+    },
+    "u9364c01-15": {
+      "geometry": "catalog/geometry/u9364c01-15.json",
+      "render": "catalog/renders/u9364c01.png",
+      "color": 15
+    },
+    "52629-15": {
+      "geometry": "catalog/geometry/52629-15.json",
+      "render": "catalog/renders/52629.png",
+      "color": 15
+    },
+    "61332-0": {
+      "geometry": "catalog/geometry/61332-0.json",
+      "render": "catalog/renders/61332.png",
+      "color": 0
+    },
+    "39370-322": {
+      "geometry": "catalog/geometry/39370-322.json",
+      "render": "catalog/renders/39370.png",
+      "color": 322
     }
   }
 }
