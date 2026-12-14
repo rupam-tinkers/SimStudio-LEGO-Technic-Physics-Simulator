@@ -24,6 +24,7 @@ The GitHub Pages version includes the complete default palette and its locally p
 - Rotate the selected part in 90° steps with `WASD` or the arrow keys.
 - Import `.ldr`, `.mpd` and BrickLink Studio `.io` models and export the assembly as `.ldr`.
 - Browser-local project library, automatic crash/reload recovery and self-contained `.simstudio` project import/export.
+- LEGO Education SPIKE Prime motors, hub, sensor, wheel and caster. Importing a model leaves out the motors' and sensors' rigid cables and lists every SPIKE motor under **Gear motors**, switched on and set to LEGO's rated 135 rpm.
 - Import preview and progress dialog that separates locally cached palette parts from external catalog parts.
 - Change a placed part to any supported LDraw color from its properties.
 - Light and dark themes, including the 3D environment.
@@ -214,6 +215,7 @@ npm test                  # Build and automated tests
 - Automatic connector detection is geometric and may require correction for unusual parts.
 - Compound colliders are simulation approximations, not manufacturing geometry.
 - Motors and large connected mechanisms remain experimental.
+- There is no rack-and-pinion drive: a rack in mesh with a gear passes through it instead of being moved by it.
 - The dynamic `/api/parts` search is unavailable on plain GitHub Pages; default parts remain fully available offline, while arbitrary online catalog search requires the server/Worker deployment.
 
 ## LDraw attribution and licensing

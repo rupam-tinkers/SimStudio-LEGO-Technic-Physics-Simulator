@@ -916,5 +916,95 @@
       "origin": "manual",
       "source": "reviewed-correction-map"
     }
+  },
+  "u9364c01": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "u9367c01": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "u9363p01": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "45601": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "37308": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "39367p01": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "39370": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "52629": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
+  },
+  "61332": {
+    "connectors": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    },
+    "colliders": {
+      "origin": "manual",
+      "source": "ldraw-primitives"
+    }
   }
 }

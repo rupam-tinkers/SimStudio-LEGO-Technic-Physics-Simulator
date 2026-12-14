@@ -991,6 +991,25 @@ footer {
   font-size: 8px;
   color: #71808a;
 }
+.connection-card > button {
+  border: 1px solid #bcc8cf;
+  border-radius: 6px;
+  background: #f8fafb;
+  color: #273640;
+  padding: 4px 12px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.connection-card > button[aria-pressed="true"] {
+  border-color: #1769e0;
+  background: #eaf2ff;
+  color: #1769e0;
+}
+.connection-card > button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
 .connection-card select {
   width: 100%;
   border: 1px solid #bcc8cf;
@@ -1062,6 +1081,16 @@ footer {
   background: #17191d;
   border-color: #4a5057;
   color: #eef1f3;
+}
+.studio.dark .connection-card > button {
+  background: #17191d;
+  border-color: #4a5057;
+  color: #eef1f3;
+}
+.studio.dark .connection-card > button[aria-pressed="true"] {
+  background: #1d2f4a;
+  border-color: #5b9bff;
+  color: #9cc3ff;
 }
 .studio.dark .no-connections,
 .studio.dark .connect-legend {
